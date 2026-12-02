@@ -1,5 +1,6 @@
 'use client'
 import { createContext, useContext, useState, ReactNode } from 'react'
+import { PRICING_ENABLED } from '@/lib/siteConfig'
 
 interface PricingModalContextType {
   isPricingModalOpen: boolean
@@ -19,7 +20,7 @@ export function PricingModalProvider({ children }: { children: ReactNode }) {
     <PricingModalContext.Provider
       value={{
         isPricingModalOpen,
-        openPricingModal: () => setIsPricingModalOpen(true),
+        openPricingModal: () => { if (PRICING_ENABLED) setIsPricingModalOpen(true) },
         closePricingModal: () => setIsPricingModalOpen(false),
       }}
     >

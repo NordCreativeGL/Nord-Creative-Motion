@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePricingModal } from '@/contexts/PricingModalContext'
 import { useLang } from '@/contexts/LanguageContext'
+import { PRICING_ENABLED } from '@/lib/siteConfig'
 
 export default function PricingModal() {
   const { isPricingModalOpen, closePricingModal } = usePricingModal()
@@ -93,6 +94,8 @@ export default function PricingModal() {
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) closePricingModal()
   }
+
+  if (!PRICING_ENABLED) return null
 
   const tierLabelStyle: React.CSSProperties = {
     margin: 0,
