@@ -1,5 +1,6 @@
 'use client'
 import { createContext, useContext, useState, ReactNode } from 'react'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 
 interface ContactModalContextType {
   isOpen: boolean
@@ -19,7 +20,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
     <ContactModalContext.Provider
       value={{
         isOpen,
-        openModal: () => setIsOpen(true),
+        openModal: () => { if (CONTACT_ENABLED) setIsOpen(true) },
         closeModal: () => setIsOpen(false),
       }}
     >

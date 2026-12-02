@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { CONTACT_ENABLED } from "@/lib/siteConfig";
 
 export default function Footer() {
   const [isMobile, setIsMobile] = useState(false)
@@ -38,13 +39,15 @@ export default function Footer() {
           Limits are for the uncreative
         </p>
 
-        <p className="text-sm text-white/50">
-          <a href="mailto:contact@nordcreative.dk" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-white transition-colors">contact@nordcreative.dk</a>
-          {' · '}
-          <a href="tel:+299245441" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-white transition-colors">+299 245441</a>
-          {' · '}
-          CVR: 46563077
-        </p>
+        {CONTACT_ENABLED && (
+          <p className="text-sm text-white/50">
+            <a href="mailto:contact@nordcreative.dk" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-white transition-colors">contact@nordcreative.dk</a>
+            {' · '}
+            <a href="tel:+299245441" style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-white transition-colors">+299 245441</a>
+            {' · '}
+            CVR: 46563077
+          </p>
+        )}
 
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
           <a href="https://www.instagram.com/nordcreative_/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.5)', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color='white'} onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.5)'}>

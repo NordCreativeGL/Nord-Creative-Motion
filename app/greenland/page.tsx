@@ -10,6 +10,7 @@ import MountainSilhouette from "@/components/MountainSilhouette";
 import ScrollExpandHero from "@/components/ScrollExpandHero";
 import { useLang } from '@/contexts/LanguageContext'
 import { useContactModal } from '@/contexts/ContactModalContext'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 
 export default function GreenlandPage() {
   const [isMobile, setIsMobile] = useState(false)
@@ -291,45 +292,51 @@ export default function GreenlandPage() {
 
               {/* Right col — 1/3 */}
               <div style={{ width: isMobile ? '100%' : '33.33%', paddingLeft: isMobile ? '0' : '40px', paddingTop: isMobile ? '0' : '52px' }}>
-                <h3 style={{
-                  fontSize: 'clamp(20px, 1.3vw, 28px)',
-                  fontWeight: 300,
-                  color: 'white',
-                  marginBottom: isMobile ? '12px' : '16px',
-                  letterSpacing: '-0.01em',
-                }}>
-                  {t[lang].ctaHeading}
-                </h3>
-                <p style={{
-                  fontSize: isMobile ? '14px' : 'clamp(1.125rem, 1.15vw, 1.5rem)',
-                  lineHeight: 1.65,
-                  color: 'rgba(255,255,255,0.65)',
-                  marginBottom: '32px',
-                }}>
-                  {t[lang].ctaBody}
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <button
-                    onClick={openModal}
-                    onMouseEnter={() => setCta1Hover(true)}
-                    onMouseLeave={() => setCta1Hover(false)}
-                    className="text-white bg-transparent transition-colors duration-200"
-                    style={{
-                      display: 'block',
-                      border: '1px solid rgba(255,255,255,.9)',
-                      padding: isMedium ? '14px 20px' : '14px 32px',
-                      borderRadius: 8,
-                      boxShadow: cta1Hover ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)' : 'inset 0 1px 0 rgba(255,255,255,.14)',
-                      fontSize: isMedium ? '15px' : 'clamp(17px, 1.1vw, 20px)',
+                {CONTACT_ENABLED && (
+                  <>
+                    <h3 style={{
+                      fontSize: 'clamp(20px, 1.3vw, 28px)',
                       fontWeight: 300,
-                      width: '100%',
-                      textAlign: 'center' as const,
-                      cursor: 'pointer',
-                      fontFamily: 'var(--font-geist-sans), sans-serif',
-                    }}
-                  >
-                    {t[lang].cta1}
-                  </button>
+                      color: 'white',
+                      marginBottom: isMobile ? '12px' : '16px',
+                      letterSpacing: '-0.01em',
+                    }}>
+                      {t[lang].ctaHeading}
+                    </h3>
+                    <p style={{
+                      fontSize: isMobile ? '14px' : 'clamp(1.125rem, 1.15vw, 1.5rem)',
+                      lineHeight: 1.65,
+                      color: 'rgba(255,255,255,0.65)',
+                      marginBottom: '32px',
+                    }}>
+                      {t[lang].ctaBody}
+                    </p>
+                  </>
+                )}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {CONTACT_ENABLED && (
+                    <button
+                      onClick={openModal}
+                      onMouseEnter={() => setCta1Hover(true)}
+                      onMouseLeave={() => setCta1Hover(false)}
+                      className="text-white bg-transparent transition-colors duration-200"
+                      style={{
+                        display: 'block',
+                        border: '1px solid rgba(255,255,255,.9)',
+                        padding: isMedium ? '14px 20px' : '14px 32px',
+                        borderRadius: 8,
+                        boxShadow: cta1Hover ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)' : 'inset 0 1px 0 rgba(255,255,255,.14)',
+                        fontSize: isMedium ? '15px' : 'clamp(17px, 1.1vw, 20px)',
+                        fontWeight: 300,
+                        width: '100%',
+                        textAlign: 'center' as const,
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-geist-sans), sans-serif',
+                      }}
+                    >
+                      {t[lang].cta1}
+                    </button>
+                  )}
                   <a
                     href="/web"
                     onMouseEnter={() => setCta2Hover(true)}

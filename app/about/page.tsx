@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import SideNav from "@/components/SideNav";
 import { useLang } from '@/contexts/LanguageContext'
 import { useContactModal } from '@/contexts/ContactModalContext'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 export default function About() {
   const { lang } = useLang()
   const { openModal } = useContactModal()
@@ -101,40 +102,42 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section id="about-cta" data-snap="true" className="bg-black pt-8 pb-24">
-        <div className="max-w-7xl min-[1900px]:max-w-[1700px] mx-auto px-6 min-[1900px]:px-16">
-          <div className="relative rounded-2xl overflow-hidden aspect-[16/7] bg-zinc-900 max-[1024px]:aspect-auto max-[1024px]:min-h-[340px]">
-            <Image
-              src="https://cdn.nordcreative.dk/CTA%20about.jpg"
-              alt="Planning a project in Greenland"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-              <h2 className="text-4xl md:text-5xl min-[1900px]:text-[clamp(28px,2.78vw,68px)] font-light text-white mb-6">{t[lang].ctaH}</h2>
-              <p className="text-lg min-[1900px]:text-[clamp(1.125rem,1.15vw,1.5rem)] text-white/70 leading-relaxed mb-8 max-w-xl min-[1900px]:max-w-2xl">{t[lang].ctaB}</p>
-              <button
-                onClick={openModal}
-                onMouseEnter={() => setCtaBtnHover(true)}
-                onMouseLeave={() => setCtaBtnHover(false)}
-                className="inline-flex items-center justify-center px-11 py-5 rounded-lg border text-white text-[17px] bg-transparent transition-shadow duration-200"
-                style={{
-                  textTransform: 'none',
-                  letterSpacing: 'normal',
-                  cursor: 'pointer',
-                  fontFamily: 'var(--font-geist-sans), sans-serif',
-                  fontWeight: 300,
-                  borderColor: 'rgba(255,255,255,.9)',
-                  boxShadow: ctaBtnHover ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)' : 'inset 0 1px 0 rgba(255,255,255,.14)',
-                }}
-              >
-                {t[lang].ctaBtn}
-              </button>
+      {CONTACT_ENABLED && (
+        <section id="about-cta" data-snap="true" className="bg-black pt-8 pb-24">
+          <div className="max-w-7xl min-[1900px]:max-w-[1700px] mx-auto px-6 min-[1900px]:px-16">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/7] bg-zinc-900 max-[1024px]:aspect-auto max-[1024px]:min-h-[340px]">
+              <Image
+                src="https://cdn.nordcreative.dk/CTA%20about.jpg"
+                alt="Planning a project in Greenland"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-black/40" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <h2 className="text-4xl md:text-5xl min-[1900px]:text-[clamp(28px,2.78vw,68px)] font-light text-white mb-6">{t[lang].ctaH}</h2>
+                <p className="text-lg min-[1900px]:text-[clamp(1.125rem,1.15vw,1.5rem)] text-white/70 leading-relaxed mb-8 max-w-xl min-[1900px]:max-w-2xl">{t[lang].ctaB}</p>
+                <button
+                  onClick={openModal}
+                  onMouseEnter={() => setCtaBtnHover(true)}
+                  onMouseLeave={() => setCtaBtnHover(false)}
+                  className="inline-flex items-center justify-center px-11 py-5 rounded-lg border text-white text-[17px] bg-transparent transition-shadow duration-200"
+                  style={{
+                    textTransform: 'none',
+                    letterSpacing: 'normal',
+                    cursor: 'pointer',
+                    fontFamily: 'var(--font-geist-sans), sans-serif',
+                    fontWeight: 300,
+                    borderColor: 'rgba(255,255,255,.9)',
+                    boxShadow: ctaBtnHover ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)' : 'inset 0 1px 0 rgba(255,255,255,.14)',
+                  }}
+                >
+                  {t[lang].ctaBtn}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Footer />
     </main>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/contexts/LanguageContext";
+import { CONTACT_ENABLED } from "@/lib/siteConfig";
 
 type NavItem = { label: string; id: string };
 
@@ -22,7 +23,9 @@ export default function SideNav({ items: itemsProp, hideOnMedium = false }: { it
     da: { offer: "Hvad vi tilbyder", greenland: "Grønland", based: "Sydgrønland", work: "Arbejd med os" },
   };
 
-  const items = itemsProp ?? DEFAULT_ITEMS.map(({ key, id }) => ({ label: t[lang][key], id }));
+  const items = itemsProp ?? DEFAULT_ITEMS
+    .filter(({ key }) => CONTACT_ENABLED || key !== 'work')
+    .map(({ key, id }) => ({ label: t[lang][key], id }));
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState('');
   const [hovered, setHovered] = useState('');

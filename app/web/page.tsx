@@ -10,6 +10,7 @@ import PackIceCtaSection from '@/components/web/PackIceCtaSection'
 import FjordHeroScene from './components/FjordHeroScene'
 import WebOfferCards from '@/components/web/WebOfferCards'
 import { useLang } from '@/contexts/LanguageContext'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 
 export default function WebPage() {
   const [isMobile, setIsMobile] = useState(false)
@@ -120,7 +121,7 @@ export default function WebPage() {
         { label: t[lang].nav1, id: 'web-offer' },
         { label: t[lang].nav2, id: 'web-packages' },
         { label: t[lang].nav3, id: 'web-cta' },
-      ]} />
+      ].filter(item => CONTACT_ENABLED || item.id !== 'web-cta')} />
       <Header />
 
       {/* ── Section 1: Hero ── */}
@@ -195,7 +196,7 @@ export default function WebPage() {
 
       <IcebergPackagesSection id="web-packages" />
 
-      <PackIceCtaSection id="web-cta" />
+      {CONTACT_ENABLED && <PackIceCtaSection id="web-cta" />}
 
       <Footer />
       <BackToTop />

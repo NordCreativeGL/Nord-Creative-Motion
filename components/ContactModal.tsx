@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { useContactModal } from '@/contexts/ContactModalContext'
 import { useLang } from '@/contexts/LanguageContext'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 
 export default function ContactModal() {
   const { isOpen, closeModal } = useContactModal()
@@ -85,6 +86,8 @@ export default function ContactModal() {
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
   }, [closeModal])
+
+  if (!CONTACT_ENABLED) return null
 
   const handleSubmit = async () => {
     if (!name.trim() || !email.trim() || !message.trim()) return

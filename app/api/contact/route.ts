@@ -1,9 +1,13 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { CONTACT_ENABLED } from '@/lib/siteConfig'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(req: Request) {
+  if (!CONTACT_ENABLED) {
+    return NextResponse.json({ error: "disabled" }, { status: 404 });
+  }
   try {
     const { name, email, phone, message } = await req.json()
 

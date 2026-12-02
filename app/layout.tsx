@@ -7,6 +7,7 @@ import { Providers } from "@/components/Providers";
 import ContactModal from "@/components/ContactModal";
 import PricingModal from "@/components/PricingModal";
 import { Analytics } from '@vercel/analytics/react';
+import { CONTACT_ENABLED } from "@/lib/siteConfig";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -44,8 +45,7 @@ export default function RootLayout({
               "name": "Nord Creative",
               "description": "Mediebureau i Qaqortoq, Sydgrønland. Videoproduktion, fotografi, droneoptagelser og webudvikling.",
               "url": "https://nordcreative.gl",
-              "telephone": "+299245441",
-              "email": "contact@nordcreative.dk",
+              ...(CONTACT_ENABLED ? { "telephone": "+299245441", "email": "contact@nordcreative.dk" } : {}),
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Qaqortoq",

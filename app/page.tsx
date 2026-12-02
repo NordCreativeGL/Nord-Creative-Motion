@@ -9,6 +9,7 @@ import BasedInGreenland from "@/components/BasedInGreenland";
 import Footer from "@/components/Footer";
 import SideNav from "@/components/SideNav";
 import StarfieldCanvas from '@/components/StarfieldCanvas'
+import { CONTACT_ENABLED } from "@/lib/siteConfig";
 
 export default function Home() {
   useEffect(() => {
@@ -59,9 +60,11 @@ export default function Home() {
       <div style={{ position: 'relative', zIndex: 1 }}>
         <BasedInGreenland />
       </div>
-      <div style={{ position: 'relative', zIndex: 1 }}>
-        <CTABanner />
-      </div>
+      {CONTACT_ENABLED && (
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <CTABanner />
+        </div>
+      )}
       <div style={{ position: 'relative', zIndex: 1 }}>
         <Footer />
       </div>

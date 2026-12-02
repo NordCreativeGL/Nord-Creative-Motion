@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useLang } from "@/contexts/LanguageContext";
 import { useContactModal } from "@/contexts/ContactModalContext";
 import { usePricingModal } from "@/contexts/PricingModalContext";
+import { CONTACT_ENABLED } from "@/lib/siteConfig";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -95,39 +96,41 @@ export default function Header() {
               <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '11px', userSelect: 'none' }}>|</span>
               <button onClick={() => setLang('en')} className="uppercase" style={{ background: 'none', border: 'none', cursor: 'pointer', color: lang === 'en' ? '#ffffff' : 'rgba(255,255,255,0.32)', fontSize: 'clamp(11px, 0.72vw, 13px)', letterSpacing: '0.08em', fontWeight: 300, padding: '4px 2px', transition: 'color 0.2s ease', fontFamily: 'var(--font-geist-sans), sans-serif' }}>EN</button>
             </div>
-            <button
-              onClick={openModal}
-              className="hidden lg:block uppercase"
-              style={{
-                borderRadius: 8,
-                padding: '5px 12px',
-                fontSize: '14px',
-                fontWeight: 300,
-                fontFamily: 'var(--font-geist-sans), sans-serif',
-                letterSpacing: '0.08em',
-                color: 'white',
-                background: 'transparent',
-                border: '1px solid rgba(255,255,255,.9)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,.14)',
-                cursor: 'pointer',
-                transition: 'all .45s ease',
-              }}
-              onMouseEnter={(e) => {
-                const isWeb = pathname === '/web';
-                (e.currentTarget as HTMLElement).style.borderColor = isWeb ? 'rgba(143,227,216,.5)' : 'rgba(255,255,255,.9)';
-                (e.currentTarget as HTMLElement).style.boxShadow = isWeb
-                  ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 44px rgba(143,227,216,.16)'
-                  : 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)';
-                (e.currentTarget as HTMLElement).style.background = 'rgba(0,0,0,0.06)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,.9)';
-                (e.currentTarget as HTMLElement).style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.14)';
-                (e.currentTarget as HTMLElement).style.background = 'transparent';
-              }}
-            >
-              {t[lang].cta}
-            </button>
+            {CONTACT_ENABLED && (
+              <button
+                onClick={openModal}
+                className="hidden lg:block uppercase"
+                style={{
+                  borderRadius: 8,
+                  padding: '5px 12px',
+                  fontSize: '14px',
+                  fontWeight: 300,
+                  fontFamily: 'var(--font-geist-sans), sans-serif',
+                  letterSpacing: '0.08em',
+                  color: 'white',
+                  background: 'transparent',
+                  border: '1px solid rgba(255,255,255,.9)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,.14)',
+                  cursor: 'pointer',
+                  transition: 'all .45s ease',
+                }}
+                onMouseEnter={(e) => {
+                  const isWeb = pathname === '/web';
+                  (e.currentTarget as HTMLElement).style.borderColor = isWeb ? 'rgba(143,227,216,.5)' : 'rgba(255,255,255,.9)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = isWeb
+                    ? 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 44px rgba(143,227,216,.16)'
+                    : 'inset 0 1px 0 rgba(255,255,255,.2), 0 0 70px rgba(255,255,255,.32)';
+                  (e.currentTarget as HTMLElement).style.background = 'rgba(0,0,0,0.06)';
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,.9)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.14)';
+                  (e.currentTarget as HTMLElement).style.background = 'transparent';
+                }}
+              >
+                {t[lang].cta}
+              </button>
+            )}
           </div>
           <button
             className="lg:hidden flex flex-col justify-center items-center gap-[6px] w-10 h-10"
@@ -247,29 +250,31 @@ export default function Header() {
           }} />
           {t[lang].pricing}
         </button>
-        <button
-          onClick={() => {
-            setMenuOpen(false);
-            openModal();
-          }}
-          style={{
-            color: 'white',
-            fontSize: '14px',
-            fontWeight: 300,
-            fontFamily: 'var(--font-geist-sans), sans-serif',
-            letterSpacing: 'normal',
-            textTransform: 'none',
-            marginTop: '4px',
-            borderRadius: 8,
-            padding: '6px 16px',
-            background: 'transparent',
-            border: '1px solid rgba(255,255,255,.9)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,.14)',
-            cursor: 'pointer',
-          }}
-        >
-          {t[lang].cta}
-        </button>
+        {CONTACT_ENABLED && (
+          <button
+            onClick={() => {
+              setMenuOpen(false);
+              openModal();
+            }}
+            style={{
+              color: 'white',
+              fontSize: '14px',
+              fontWeight: 300,
+              fontFamily: 'var(--font-geist-sans), sans-serif',
+              letterSpacing: 'normal',
+              textTransform: 'none',
+              marginTop: '4px',
+              borderRadius: 8,
+              padding: '6px 16px',
+              background: 'transparent',
+              border: '1px solid rgba(255,255,255,.9)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,.14)',
+              cursor: 'pointer',
+            }}
+          >
+            {t[lang].cta}
+          </button>
+        )}
       </div>
     </>
   );
